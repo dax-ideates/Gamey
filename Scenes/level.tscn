@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://3rlq60wovhqr"]
+
+[ext_resource type="Script" uid="uid://doc5gy4w01d2u" path="res://Scenes/level.gd" id="1_81xng"]
+[ext_resource type="Texture2D" uid="uid://c1yl0o06n6858" path="res://Backgrounds/black.png" id="1_k5f4k"]
+[ext_resource type="PackedScene" uid="uid://c0u3g24wq41nj" path="res://Scenes/player.tscn" id="2_6phgx"]
+[ext_resource type="PackedScene" uid="uid://853dskg2ddhm" path="res://Scenes/ui.tscn" id="4_81xng"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmn4h"]
+size = Vector2(53.5, 1333)
+
+[node name="Level" type="Node2D" unique_id=1207381732]
+script = ExtResource("1_81xng")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=1207824067]
+position = Vector2(642, 364)
+scale = Vector2(5.0996094, 2.9804685)
+texture = ExtResource("1_k5f4k")
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="." unique_id=568658051 instance=ExtResource("2_6phgx")]
+position = Vector2(638, 341)
+
+[node name="Border" type="Node2D" parent="." unique_id=1634649854]
+visible = false
+position = Vector2(235, 498)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Border" unique_id=1960083977]
+position = Vector2(9, -138)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D" unique_id=1350902581]
+position = Vector2(1036.75, 135.625)
+shape = SubResource("RectangleShape2D_dmn4h")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Border" unique_id=152632855]
+position = Vector2(-315, -121)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D2" unique_id=1201580665]
+position = Vector2(715.5, 350)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_dmn4h")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Border" unique_id=1573244841]
+position = Vector2(-315, -121)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D3" unique_id=1632955205]
+position = Vector2(69, 5)
+shape = SubResource("RectangleShape2D_dmn4h")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Border" unique_id=59173225]
+position = Vector2(-315, -121)
+rotation = 1.5707964
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D4" unique_id=1110441068]
+position = Vector2(-401.00003, -714)
+shape = SubResource("RectangleShape2D_dmn4h")
+
+[node name="Meteors" type="Node2D" parent="." unique_id=907464740]
+
+[node name="MeteorTimer" type="Timer" parent="." unique_id=688517885]
+wait_time = 0.346
+autostart = true
+
+[node name="Lasers" type="Node2D" parent="." unique_id=1926788232]
+
+[node name="UI" parent="." unique_id=773183545 instance=ExtResource("4_81xng")]
+
+[node name="Label" type="Label" parent="." unique_id=949320482]
+offset_left = 922.0
+offset_top = 633.0
+offset_right = 1204.0
+offset_bottom = 708.0
+theme_override_font_sizes/font_size = 28
+text = "Get score 10 to win!"
+
+[connection signal="laser" from="Player" to="." method="_on_player_laser"]
+[connection signal="timeout" from="MeteorTimer" to="." method="_on_meteor_timer_timeout"]

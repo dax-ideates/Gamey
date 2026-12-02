@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://mmwpvio0webq"]
+
+[ext_resource type="Script" uid="uid://1huoglbvpvqx" path="res://game_win.gd" id="1_1f66h"]
+
+[node name="game_win" type="Node2D" unique_id=1094916603]
+script = ExtResource("1_1f66h")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=836894046]
+offset_right = 1316.0
+offset_bottom = 759.0
+color = Color(0.67574036, 0.0336973, 0.33938843, 1)
+
+[node name="Label" type="Label" parent="." unique_id=996794979]
+offset_left = 374.0
+offset_top = 239.0
+offset_right = 979.0
+offset_bottom = 376.0
+theme_override_font_sizes/font_size = 100
+text = "YOU WIN !!!!!"
+
+[node name="Label2" type="Label" parent="." unique_id=1042987755]
+offset_left = 449.0
+offset_top = 509.0
+offset_right = 866.0
+offset_bottom = 623.0
+theme_override_font_sizes/font_size = 50
+text = "Press A to restart"

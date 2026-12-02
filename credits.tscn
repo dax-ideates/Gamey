@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://01nxdv27ogp3"]
+
+[ext_resource type="Script" uid="uid://band75xctg4ky" path="res://credits.gd" id="1_nm7lk"]
+
+[node name="Credits" type="Node2D" unique_id=1509493815]
+script = ExtResource("1_nm7lk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=9422959]
+offset_left = -2.0
+offset_top = -3.0
+offset_right = 1293.0
+offset_bottom = 737.0
+color = Color(1.6364455e-06, 0, 0.5345521, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1523640002]
+offset_left = 437.0
+offset_top = 80.0
+offset_right = 863.0
+offset_bottom = 163.0
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 60
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=101567180]
+offset_left = -81.0
+offset_top = 208.0
+offset_right = 1411.0
+offset_bottom = 505.0
+theme_override_font_sizes/font_size = 40
+text = "MAJOR CODE AND STRUCTURE: NETNINJA YOUTUBE TUTORIAL
+
+CREDITS PAGE AND GAME WIN PAGE : ME (i did use 
+nodes and stuff)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=1781972077]
+offset_left = 241.0
+offset_top = 598.0
+offset_right = 998.0
+offset_bottom = 719.0
+theme_override_font_sizes/font_size = 21
+text = "1. Make your variables global and to export them to other scenes, meta :heart:
+2. Make sure to load your scene before making command to switch to them "

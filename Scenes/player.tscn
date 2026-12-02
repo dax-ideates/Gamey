@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c0u3g24wq41nj"]
+
+[ext_resource type="Script" uid="uid://bmgbt702lwfmp" path="res://Scenes/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://rr33aklwld4s" path="res://Graphic/playerShip1_blue.png" id="1_v0iea"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1089483720]
+collision_mask = 6
+script = ExtResource("1_cvnsp")
+
+[node name="PlayerImage" type="Sprite2D" parent="." unique_id=379981907]
+texture = ExtResource("1_v0iea")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=182550772]
+visible = false
+polygon = PackedVector2Array(12, -14, 7, -38, -10, -38, -15, -15, -35, 2, -46, -7, -51, -5, -47, 24, -43, 21, -37, 23, -14, 27, -7, 39, 6, 39, 13, 28, 40, 22, 43, 26, 47, 24, 50, -5, 46, -6, 42, -2, 37, 2)
+
+[node name="Marker" type="Marker2D" parent="." unique_id=2137322656]
+position = Vector2(0, -65)
+gizmo_extents = 106.3
+
+[node name="LaserCooldown" type="Timer" parent="." unique_id=1988087354]
+wait_time = 0.5
+
+[connection signal="timeout" from="LaserCooldown" to="." method="_on_laser_cooldown_timeout"]
